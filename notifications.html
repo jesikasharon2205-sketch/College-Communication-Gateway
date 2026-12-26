@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notification History</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        .pending {
+            color: #b45309;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/">← Back to Dashboard</a>
+
+    <h1>Notification History</h1>
+
+    <div class="card">
+
+        <h2>Generated Automatic Alerts</h2>
+
+        <p>These are queued alerts, not messages already delivered.</p>
+
+        <table>
+
+            <tr>
+                <th>Student</th>
+                <th>Register No.</th>
+                <th>Recipient</th>
+                <th>Channel</th>
+                <th>Message</th>
+                <th>Status</th>
+            </tr>
+
+            {% for item in notifications %}
+
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.register_no }}</td>
+                <td>{{ item.recipient }}</td>
+                <td>{{ item.channel }}</td>
+                <td>{{ item.message }}</td>
+                <td class="pending">{{ item.status }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6">No notifications generated yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
