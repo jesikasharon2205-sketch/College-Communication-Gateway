@@ -1,169 +1,470 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Gateway | Students</title>
 
     <style>
-        body {
-            font-family: Arial;
-            background: #f4f6fb;
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 30px;
+            padding: 0;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
         }
 
-        .form-box, .table-box {
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #101d3a;
+            color: white;
+            padding: 30px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #94a3b8;
+            margin: 20px 10px 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: #0f172a;
+        }
+
+        .admin {
             background: white;
-            padding: 25px;
-            margin-top: 20px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px #ddd;
+            padding: 12px 20px;
+            border-radius: 30px;
+            color: #334155;
+            font-weight: 600;
+            box-shadow: 0 3px 12px #e2e8f0;
+        }
+
+        .welcome {
+            margin-top: 28px;
+            padding: 27px 30px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #172554, #2563eb);
+            color: white;
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .summary-card {
+            background: white;
+            margin-top: 25px;
+            padding: 23px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .summary-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .summary-card h2 {
+            color: #1d4ed8;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .panel {
+            background: white;
+            margin-top: 25px;
+            padding: 27px;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin-bottom: 22px;
+            color: #0f172a;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            margin: 8px 0 16px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: #f8fafc;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        .button-row {
+            margin-top: 23px;
         }
 
         button {
             background: #2563eb;
             color: white;
-            padding: 12px 25px;
+            padding: 13px 25px;
             border: none;
-            border-radius: 6px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
+            min-width: 650px;
             border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
         }
 
         th {
             background: #172554;
             color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .back {
-            color: #2563eb;
-            text-decoration: none;
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .student-name {
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .year-badge {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media(max-width: 900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="sidebar">
 
-    <a class="back" href="/">← Back to Dashboard</a>
+    <div class="logo">COLLEGE <span>GATEWAY</span></div>
 
-    <h1>Student Management</h1>
+    <div class="menu-title">MAIN MENU</div>
 
-    <p>Add and manage college student records.</p>
+    <a href="/">▦ Dashboard</a>
+    <a href="/students" class="active">♙ Students</a>
+    <a href="/attendance">▣ Attendance</a>
+    <a href="/notifications">✉ Notifications</a>
 
-    <div class="form-box">
+    <div class="menu-title">SYSTEM</div>
 
-        <h2>Register New Student</h2>
+    <a href="/notifications">Notification History</a>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Student Management</h1>
+        <div class="admin">♙ College Administrator</div>
+    </div>
+
+    <div class="welcome">
+        <h2>Student Management Portal</h2>
+        <p>
+            Register students and manage their academic information
+            through one centralised platform.
+        </p>
+    </div>
+
+    <div class="summary-card">
+        <p>Total Registered Students</p>
+        <h2>{{ students|length }}</h2>
+    </div>
+
+    <div class="panel">
+
+        <h2>＋ Register New Student</h2>
 
         <form method="POST">
 
-            <label>Student Name</label>
-            <input type="text" name="name" required>
+            <div class="form-grid">
 
-            <label>Register Number</label>
-            <input type="text" name="register_no" required>
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter student name" required>
+                </div>
 
-            <label>Department</label>
-            <input type="text" name="department" required>
+                <div class="form-group">
+                    <label>Register Number</label>
+                    <input type="text" name="register_no"
+                           placeholder="Enter register number" required>
+                </div>
 
-            <label>Year</label>
-            <select name="year" required>
-                <option value="">Select Year</option>
-                <option value="1">First Year</option>
-                <option value="2">Second Year</option>
-                <option value="3">Third Year</option>
-                <option value="4">Fourth Year</option>
-            </select>
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" name="department"
+                           placeholder="Enter department" required>
+                </div>
 
-            <label>Semester</label>
-            <select name="semester" required>
-                <option value="">Select Semester</option>
-                <option value="1">Semester 1</option>
-                <option value="2">Semester 2</option>
-                <option value="3">Semester 3</option>
-                <option value="4">Semester 4</option>
-                <option value="5">Semester 5</option>
-                <option value="6">Semester 6</option>
-                <option value="7">Semester 7</option>
-                <option value="8">Semester 8</option>
-            </select>
+                <div class="form-group">
+                    <label>Year</label>
+                    <select name="year" required>
+                        <option value="">Select Year</option>
+                        <option value="1">First Year</option>
+                        <option value="2">Second Year</option>
+                        <option value="3">Third Year</option>
+                        <option value="4">Fourth Year</option>
+                    </select>
+                </div>
 
-            <label>Student Mobile Number</label>
-            <input type="tel" name="student_phone"
-                   pattern="[0-9]{10}" maxlength="10" required>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select name="semester" required>
+                        <option value="">Select Semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </div>
 
-            <label>Parent Mobile Number</label>
-            <input type="tel" name="parent_phone"
-                   pattern="[0-9]{10}" maxlength="10" required>
+                <div class="form-group">
+                    <label>Student Mobile Number</label>
+                    <input type="tel" name="student_phone"
+                           pattern="[0-9]{10}" maxlength="10"
+                           placeholder="10-digit mobile number" required>
+                </div>
 
-            <label>Email Address</label>
-            <input type="email" name="email" required>
+                <div class="form-group">
+                    <label>Parent Mobile Number</label>
+                    <input type="tel" name="parent_phone"
+                           pattern="[0-9]{10}" maxlength="10"
+                           placeholder="10-digit parent number" required>
+                </div>
 
-            <button type="submit">Save Student</button>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+            </div>
+
+            <div class="button-row">
+                <button type="submit">Save Student →</button>
+            </div>
 
         </form>
 
     </div>
 
-    <div class="table-box">
+    <div class="panel">
 
         <h2>Registered Students</h2>
 
-        <table>
+        <div class="table-wrapper">
 
-            <tr>
-                <th>Name</th>
-                <th>Register No.</th>
-                <th>Department</th>
-                <th>Year</th>
-                <th>Semester</th>
-            </tr>
+            <table>
 
-            {% for student in students %}
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Register Number</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
 
-            <tr>
-                <td>{{ student.name }}</td>
-                <td>{{ student.register_no }}</td>
-                <td>{{ student.department }}</td>
-                <td>{{ student.year }}</td>
-                <td>{{ student.semester }}</td>
-            </tr>
+                <tbody>
 
-            {% else %}
+                    {% for student in students %}
 
-            <tr>
-                <td colspan="5">No students registered yet.</td>
-            </tr>
+                    <tr>
+                        <td class="student-name">{{ student.name }}</td>
+                        <td>{{ student.register_no }}</td>
+                        <td>{{ student.department }}</td>
+                        <td><span class="year-badge">Year {{ student.year }}</span></td>
+                        <td>{{ student.semester }}</td>
+                    </tr>
 
-            {% endfor %}
+                    {% else %}
 
-        </table>
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No students registered yet.
+                        </td>
+                    </tr>
 
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        College Communication Gateway | Student Management System
     </div>
 
 </div>
