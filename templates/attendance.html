@@ -1,173 +1,510 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Attendance Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Gateway | Attendance</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: Arial;
-            background: #f4f6fb;
-            padding: 30px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #101d3a;
+            color: white;
+            padding: 30px 18px;
         }
 
-        .card {
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #94a3b8;
+            margin: 20px 10px 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: #0f172a;
+        }
+
+        .admin {
             background: white;
-            padding: 25px;
-            margin: 20px 0;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px #ddd;
+            padding: 12px 20px;
+            border-radius: 30px;
+            color: #334155;
+            font-weight: 600;
+            box-shadow: 0 3px 12px #e2e8f0;
+        }
+
+        .welcome {
+            margin-top: 28px;
+            padding: 27px 30px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #172554, #2563eb);
+            color: white;
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: white;
+            margin-top: 25px;
+            padding: 27px;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin-bottom: 22px;
+            color: #0f172a;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            margin: 10px 0 18px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: #f8fafc;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 3px #dbeafe;
         }
 
         button {
             background: #2563eb;
             color: white;
-            padding: 12px 25px;
+            padding: 13px 25px;
             border: none;
-            border-radius: 6px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            margin-top: 23px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .info {
+            background: #eff6ff;
+            color: #1e40af;
+            border-radius: 9px;
+            padding: 13px 15px;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        .empty-message {
+            background: #fff7ed;
+            color: #9a3412;
+            padding: 16px;
+            border-radius: 9px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
+            min-width: 750px;
             border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
         }
 
         th {
             background: #172554;
             color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .low {
-            color: #dc2626;
-            font-weight: bold;
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #1e40af;
         }
 
         .good {
+            display: inline-block;
+            background: #dcfce7;
             color: #15803d;
-            font-weight: bold;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .low {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .not-started {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .progress {
+            width: 100px;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 7px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+        }
+
+        .percentage {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media(max-width: 900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="sidebar">
 
-    <a href="/">← Back to Dashboard</a>
+    <div class="logo">COLLEGE <span>GATEWAY</span></div>
 
-    <h1>Attendance Management</h1>
+    <div class="menu-title">MAIN MENU</div>
 
-    <div class="card">
+    <a href="/">▦ Dashboard</a>
+    <a href="/students">♙ Students</a>
+    <a href="/attendance" class="active">▣ Attendance</a>
+    <a href="/notifications">✉ Notifications</a>
 
-        <h2>Mark Attendance</h2>
+    <div class="menu-title">SYSTEM</div>
+
+    <a href="/notifications">Notification History</a>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Attendance Management</h1>
+        <div class="admin">♙ College Administrator</div>
+    </div>
+
+    <div class="welcome">
+        <h2>Attendance Tracking Portal</h2>
+        <p>
+            Record daily student attendance, monitor attendance
+            percentages and identify students below the required limit.
+        </p>
+    </div>
+
+    <div class="panel">
+
+        <h2>＋ Mark Student Attendance</h2>
+
+        <div class="info">
+            Minimum required attendance: <strong>75%</strong>
+        </div>
 
         {% if students %}
 
         <form method="POST">
 
-            <label>Select Student</label>
+            <div class="form-grid">
 
-            <select name="student_id" required>
-                {% for student in students %}
-                <option value="{{ student.id }}">
-                    {{ student.name }} - {{ student.register_no }}
-                </option>
-                {% endfor %}
-            </select>
+                <div class="form-group">
+                    <label>Select Student</label>
 
-            <label>Attendance Date</label>
+                    <select name="student_id" required>
+                        {% for student in students %}
+                        <option value="{{ student.id }}">
+                            {{ student.name }} - {{ student.register_no }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-            <input type="date"
-                   name="attendance_date"
-                   value="{{ today }}"
-                   required>
+                <div class="form-group">
+                    <label>Attendance Date</label>
 
-            <label>Attendance Status</label>
+                    <input type="date"
+                           name="attendance_date"
+                           value="{{ today }}"
+                           required>
+                </div>
 
-            <select name="status" required>
-                <option value="Present">Present</option>
-                <option value="Absent">Absent</option>
-            </select>
+                <div class="form-group">
+                    <label>Attendance Status</label>
 
-            <button type="submit">
-                Save Attendance
-            </button>
+                    <select name="status" required>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">Save Attendance →</button>
 
         </form>
 
         {% else %}
 
-        <p>No students found. Register students first.</p>
+        <div class="empty-message">
+            No students found. Please register students first.
+        </div>
 
         {% endif %}
 
     </div>
 
-    <div class="card">
+    <div class="panel">
 
-        <h2>Attendance Report</h2>
+        <h2>Student Attendance Report</h2>
 
-        <table>
+        <div class="table-wrapper">
 
-            <tr>
-                <th>Name</th>
-                <th>Register No.</th>
-                <th>Present</th>
-                <th>Total Days</th>
-                <th>Percentage</th>
-                <th>Status</th>
-            </tr>
+            <table>
 
-            {% for record in records %}
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Register Number</th>
+                        <th>Present Days</th>
+                        <th>Total Days</th>
+                        <th>Attendance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
 
-            <tr>
-                <td>{{ record.name }}</td>
-                <td>{{ record.register_no }}</td>
-                <td>{{ record.present }}</td>
-                <td>{{ record.total }}</td>
+                <tbody>
 
-                <td>{{ record.percentage }}%</td>
+                    {% for record in records %}
 
-                <td>
-                    {% if record.low %}
-                    <span class="low">Low Attendance</span>
-                    {% elif record.total > 0 %}
-                    <span class="good">Good</span>
+                    <tr>
+
+                        <td class="student-name">
+                            {{ record.name }}
+                        </td>
+
+                        <td>{{ record.register_no }}</td>
+
+                        <td>{{ record.present }}</td>
+
+                        <td>{{ record.total }}</td>
+
+                        <td>
+                            <span class="percentage">
+                                {{ record.percentage }}%
+                            </span>
+
+                            <div class="progress">
+                                <div class="progress-fill"
+                                     style="width: {{ record.percentage }}%;">
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+
+                            {% if record.low %}
+
+                            <span class="low">Low Attendance</span>
+
+                            {% elif record.total > 0 %}
+
+                            <span class="good">Good</span>
+
+                            {% else %}
+
+                            <span class="not-started">Not Started</span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
                     {% else %}
-                    Not Started
-                    {% endif %}
-                </td>
-            </tr>
 
-            {% endfor %}
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:30px;">
+                            No attendance records available yet.
+                        </td>
+                    </tr>
 
-        </table>
+                    {% endfor %}
 
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        College Communication Gateway | Attendance Management System
     </div>
 
 </div>
 
 </body>
 </html>
-
